@@ -264,12 +264,24 @@ function getWordDots(word) {
 		return null;
 	}
 
-	const fontSize = MyMath.randomInt(appConfig.wordFontSizeMin, appConfig.wordFontSizeMax);
-	const cacheKey = `${word}:${fontSize}`;
+	const maxTargetWidth = Math.max(200, stageW - 36);
+	let fontSize = MyMath.randomInt(appConfig.wordFontSizeMin, appConfig.wordFontSizeMax);
+
+	// Auto-scale longer phrases (e.g. full Vietnamese name) so they never clip off narrow mobile screens
+	const measureCanvas = getWordDots._measureCanvas || (getWordDots._measureCanvas = document.createElement("canvas"));
+	const measureCtx = measureCanvas.getContext("2d");
+	measureCtx.font = `700 ${fontSize}px ${appConfig.wordFontFamily}`;
+	const measuredWidth = measureCtx.measureText(word).width + 24;
+	if (measuredWidth > maxTargetWidth) {
+		fontSize = Math.max(22, Math.floor(fontSize * (maxTargetWidth / measuredWidth)));
+	}
+
+	const density = fontSize <= 36 ? 2 : appConfig.wordPointDensity;
+	const cacheKey = `${word}:${fontSize}:${density}`;
 	if (!wordDotCache.has(cacheKey)) {
 		wordDotCache.set(
 			cacheKey,
-			MyMath.literalLattice(word, appConfig.wordPointDensity, appConfig.wordFontFamily, `${fontSize}px`)
+			MyMath.literalLattice(word, density, appConfig.wordFontFamily, `${fontSize}px`)
 		);
 	}
 

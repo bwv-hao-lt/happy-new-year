@@ -95,7 +95,8 @@ test('CARD_CONFIG has personalized Vietnamese copy, proper signature, and no Chi
   assert.equal(cfg.letter.signature, '— Hù');
   assert.ok(!cfg.letter.signature.includes('Anh, Hù'));
   assert.ok(Array.isArray(cfg.wordFireworks) && cfg.wordFireworks.includes('2027'));
-  assert.ok(cfg.wordFireworks.includes('Nguyệt'));
+  assert.ok(cfg.wordFireworks.includes('Trương Thị Thảo Nguyệt'));
+  assert.ok(cfg.wordFireworks.includes('Hù Love Nhỏ'));
 });
 
 test('Static HTML, CSS, JS, and anti-indexing files are clean and free of Chinese UI leftovers', () => {
